@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sécu pub">
+<meta name="theme-color" content="#14213d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<title>Sécu pub – Révisions</title>
+<style>
+:root{
+  --bg:#f4f1ea;--surface:#fffdf8;--ink:#1b1d22;--muted:#6b6e76;--line:#e3ddd0;--field:#fff;
+  --brand:#14213d;--accent:#c8102e;
+  --rep:#eaf0fa;--rep-bar:#2f5fa8;--ex:#f7efdc;--ex-bar:#b7811a;
+  --again:#c8102e;--hard:#a8740f;--good:#2f7d4f;--easy:#2f5fa8;
+  --cn:#2f5fa8;--cl:#c8102e;--cr:#2f7d4f;
+  --st:env(safe-area-inset-top);--sb:env(safe-area-inset-bottom);
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0f1115;--surface:#181b21;--ink:#eceef2;--muted:#9aa0aa;--line:#2a2e36;--field:#111318;
+  --brand:#1c2c52;--rep:#1b2535;--ex:#2b2416;--rep-bar:#6f9be0;--ex-bar:#e0ae4c;
+  --cn:#7fa8ec;--cl:#ff6b7f;--cr:#5fc28a;
+}}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;overscroll-behavior:none;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink)}
+.view{display:none;min-height:100%;flex-direction:column}.view.on{display:flex}
+.n{color:var(--cn)}.l{color:var(--cl)}.r{color:var(--cr)}
+.num{font-variant-numeric:tabular-nums}
+
+/* home */
+header{background:var(--brand);color:#fff;padding:calc(var(--st) + 14px) 18px 20px}
+.hrow{display:flex;align-items:center;gap:8px}
+.hrow h1{flex:1;margin:0;font-size:28px;line-height:1.1}
+.ib{width:44px;height:44px;border-radius:22px;display:grid;place-items:center;font-size:22px;background:rgba(255,255,255,.1)}
+header p{margin:4px 0 0;opacity:.75;font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.stat{background:rgba(255,255,255,.09);border-radius:14px;padding:10px 12px}
+.stat b{display:block;font-size:24px;line-height:1.1}.stat span{font-size:12px;opacity:.8}
+.stat .n{color:#9cc0ff}.stat .l{color:#ff9aa8}.stat .r{color:#8fe0b0}
+main{flex:1;padding:16px 16px calc(var(--sb) + 28px)}
+.cta{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;border-radius:16px;background:var(--accent);color:#fff;font-weight:650;margin-bottom:16px;box-shadow:0 6px 18px rgba(200,16,46,.22)}
+.cta:disabled{background:var(--line);color:var(--muted);box-shadow:none}
+.sec{font-size:13px;color:var(--muted);margin:6px 4px 8px}
+.deck{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:13px 14px;margin-bottom:9px}
+.deck .t{flex:1}.deck .lab{font-size:12px;color:var(--muted)}.deck .ttl{font-weight:600;font-size:16px;line-height:1.3}
+.bar{height:5px;background:var(--line);border-radius:3px;margin-top:8px;overflow:hidden;display:flex}
+.bar i{display:block;height:100%}.bar .m{background:var(--good)}.bar .y{background:var(--hard)}
+.cnt{flex:none;display:flex;gap:8px;font-weight:700;font-size:15px}
+.cnt span{min-width:18px;text-align:right}.cnt .z{color:var(--line)}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.tool{background:var(--surface);border:1px solid var(--line);border-radius:14px;min-height:48px;font-size:15px}
+.foot{font-size:12px;color:var(--muted);text-align:center;margin-top:16px}
+
+/* top bars */
+.top{display:flex;align-items:center;gap:6px;padding:calc(var(--st) + 6px) 10px 6px;background:var(--bg);position:sticky;top:0;z-index:2}
+.top .ib{background:transparent;color:var(--ink)}
+.top .ttl{flex:1;font-weight:650;font-size:17px}
+.qc{flex:1;display:flex;justify-content:center;gap:14px;font-weight:700;font-size:17px}
+.qc u{text-decoration:underline 2px;text-underline-offset:4px}
+.top .ib:disabled{opacity:.3}
+
+/* study */
+.stage{flex:1;padding:4px 14px 12px;overflow-y:auto}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 10px 30px rgba(20,33,61,.07);min-height:56vh;display:flex;flex-direction:column}
+.card .lab{font-size:12px;color:var(--accent);font-weight:600;margin-bottom:10px}
+.card .q{font-size:21px;font-weight:650;line-height:1.3;text-wrap:balance}
+.card .hint{margin:auto 0 0;padding-top:24px;text-align:center;color:var(--muted);font-size:14px}
+.box{margin-top:14px;padding:12px 14px;border-radius:12px;font-size:16px}
+.box .h{font-size:12px;font-weight:700;color:var(--muted);margin-bottom:4px}
+.box.r{background:var(--rep);border-left:4px solid var(--rep-bar);color:var(--ink)}
+.box.e{background:var(--ex);border-left:4px solid var(--ex-bar);color:var(--ink)}
+.box ul{margin:4px 0;padding-left:20px}.box li{margin:2px 0}
+.ans{animation:in .2s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.ans{animation:none}}
+.dock{padding:10px 12px calc(var(--sb) + 12px);background:var(--bg);border-top:1px solid var(--line)}
+.reveal{width:100%;min-height:56px;border-radius:16px;background:var(--brand);color:#fff;font-weight:650}
+.grades{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.g{min-height:60px;border-radius:14px;color:#fff;font-weight:650;font-size:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15}
+.g small{font-weight:500;font-size:12px;opacity:.9;margin-top:3px}
+.g.a{background:var(--again)}.g.h{background:var(--hard)}.g.o{background:var(--good)}.g.f{background:var(--easy)}
+.g:active,.reveal:active,.cta:active,.deck:active,.tool:active{transform:scale(.98)}
+.done{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
+.done .big{font-size:60px;line-height:1;color:var(--good)}
+.done h2{font-size:27px;margin:12px 0 6px}.done p{color:var(--muted);margin:0 0 22px;max-width:32ch}
+
+/* lists & forms */
+.search{width:100%;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--field);padding:0 14px;margin-bottom:10px}
+.item{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:8px}
+.item summary{list-style:none;padding:13px 14px;font-weight:600;font-size:16px;line-height:1.35}
+.item summary::-webkit-details-marker{display:none}
+.item .meta{display:block;font-weight:500;font-size:12px;color:var(--muted);margin-top:3px}
+.item .body{padding:0 14px 14px}
+.lnk{color:var(--rep-bar);font-weight:600;font-size:15px;min-height:44px;padding:0 4px}
+.fld{display:block;margin-bottom:14px}
+.fld>span{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:0 2px 6px}
+.fld input,.fld select,.fld textarea{width:100%;border:1px solid var(--line);background:var(--field);border-radius:12px;padding:12px;min-height:46px}
+.fld textarea{min-height:96px;resize:vertical;line-height:1.45}
+.fld small{display:block;color:var(--muted);font-size:12px;margin:5px 2px 0}
+.group{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 14px 2px;margin-bottom:16px}
+.group h3{margin:0 0 12px;font-size:16px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.btn{min-height:50px;border-radius:14px;background:var(--line);font-weight:600;width:100%}
+.btn.p{background:var(--brand);color:#fff}.btn.d{background:transparent;color:var(--again);border:1px solid var(--line)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+
+/* sheets */
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.42);display:none;align-items:flex-end;z-index:9}
+.sheet.on{display:flex}
+.sheet .in{background:var(--surface);width:100%;max-height:92vh;overflow-y:auto;border-radius:22px 22px 0 0;padding:18px 18px calc(var(--sb) + 18px)}
+.sheet h3{margin:0 0 4px;font-size:19px}.sheet p{color:var(--muted);font-size:15px;margin:0 0 14px}
+.step{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.step .t{flex:1}.step .t b{display:block;font-size:16px}.step .t small{color:var(--muted);font-size:13px}
+.step button{width:44px;height:44px;border-radius:22px;background:var(--line);font-size:22px;font-weight:600}
+.step output{min-width:44px;text-align:center;font-size:20px;font-weight:700}
+.toast{position:fixed;left:50%;bottom:calc(var(--sb) + 96px);transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
+.toast.on{opacity:1}
+</style>
+</head>
+<body>
+
+<section class="view on" id="home">
+  <header>
+    <div class="hrow"><h1>Sécurité publique</h1>
+      <button class="ib" id="hAdd" aria-label="Ajouter une carte">＋</button>
+      <button class="ib" id="hSet" aria-label="Réglages">⚙︎</button></div>
+    <p id="hSub">Stratégie et politiques</p>
+    <div class="stats">
+      <div class="stat"><b class="n num" id="stN">0</b><span>nouvelles</span></div>
+      <div class="stat"><b class="l num" id="stL">0</b><span>en apprentissage</span></div>
+      <div class="stat"><b class="r num" id="stR">0</b><span>à réviser</span></div>
+    </div>
+  </header>
+  <main>
+    <button class="cta" id="studyAll">Étudier tout</button>
+    <div class="sec">Paquets · <span class="n">nouvelles</span> · <span class="l">apprentissage</span> · <span class="r">révisions</span></div>
+    <div id="decks"></div>
+    <div class="tools">
+      <button class="tool" id="browseAll">Parcourir / modifier</button>
+      <button class="tool" id="newDeck">Nouveau paquet</button>
+    </div>
+    <div class="foot" id="foot"></div>
+  </main>
+</section>
+
+<section class="view" id="study">
+  <div class="top">
+    <button class="ib" id="sQuit" aria-label="Quitter">✕</button>
+    <div class="qc num" id="qc"></div>
+    <button class="ib" id="sUndo" aria-label="Annuler la dernière réponse">↶</button>
+    <button class="ib" id="sEdit" aria-label="Modifier la carte">✎</button>
+  </div>
+  <div class="stage" id="stage"></div>
+  <div class="dock" id="dock"></div>
+</section>
+
+<section class="view" id="done">
+  <div class="done">
+    <div class="big">✓</div>
+    <h2 id="doneH">Bravo !</h2>
+    <p id="doneTxt"></p>
+    <button class="cta" id="backHome" style="max-width:320px">Retour à l'accueil</button>
+  </div>
+</section>
+
+<section class="view" id="browse">
+  <div class="top">
+    <button class="ib" data-home aria-label="Retour">‹</button>
+    <div class="ttl">Fiches</div>
+    <button class="ib" id="bAdd" aria-label="Ajouter">＋</button>
+  </div>
+  <main style="padding-top:4px">
+    <div class="two">
+      <select class="search" id="bDeck"></select>
+      <select class="search" id="bState">
+        <option value="">Tous états</option><option value="new">Nouvelles</option>
+        <option value="learn">En apprentissage</option><option value="review">Apprises</option><option value="leech">Sangsues</option>
+      </select>
+    </div>
+    <input class="search" id="bQ" type="search" placeholder="Rechercher (ex. CLSPD, 1941, Compstat…)">
+    <div class="sec" id="bCount"></div>
+    <div id="list"></div>
+  </main>
+</section>
+
+<section class="view" id="edit">
+  <div class="top">
+    <button class="ib" id="eBack" aria-label="Retour">‹</button>
+    <div class="ttl" id="eTitle">Nouvelle carte</div>
+  </div>
+  <main style="padding-top:4px">
+    <label class="fld"><span>Paquet</span><select id="eDeck"></select></label>
+    <label class="fld" id="eNewDeckW" hidden><span>Nom du nouveau paquet</span><input id="eNewDeck" placeholder="Ex. Mes cartes, Actualité…"></label>
+    <label class="fld"><span>Question (recto)</span><textarea id="eQ" rows="2" placeholder="Ex. Qu'est-ce qu'un CLSPD ?"></textarea></label>
+    <label class="fld"><span>Notion / réponse</span><textarea id="eR" rows="5"></textarea><small>Commence une ligne par « - » pour faire une liste à puces.</small></label>
+    <label class="fld"><span>Exemples & chiffres (facultatif)</span><textarea id="eE" rows="4"></textarea></label>
+    <button class="btn p" id="eSave">Enregistrer</button>
+    <div class="row" id="eMore">
+      <button class="btn" id="eResetCard">Remettre à « nouvelle »</button>
+      <button class="btn d" id="eDel">Supprimer</button>
+    </div>
+    <div class="foot" id="eInfo"></div>
+  </main>
+</section>
+
+<section class="view" id="settings">
+  <div class="top">
+    <button class="ib" data-home aria-label="Retour">‹</button>
+    <div class="ttl">Réglages</div>
+  </div>
+  <main style="padding-top:4px">
+    <div id="setForm"></div>
+    <div class="group"><h3>Sauvegarde</h3>
+      <p class="foot" style="text-align:left;margin:0 0 12px">Ta progression et tes cartes ne sont que sur ce téléphone. Exporte de temps en temps une sauvegarde (Notes, Fichiers…).</p>
+      <div class="row" style="margin:0 0 12px"><button class="btn" id="expShare">Partager la sauvegarde</button><button class="btn" id="expCopy">Copier la sauvegarde</button></div>
+      <label class="fld"><span>Restaurer : colle une sauvegarde ici</span><textarea id="impTxt" rows="3"></textarea></label>
+      <label class="fld"><span>…ou choisis un fichier</span><input type="file" id="impFile" accept=".json,application/json,text/plain"></label>
+      <button class="btn" id="impBtn" style="margin-bottom:14px">Restaurer</button>
+    </div>
+    <div class="group"><h3>Réinitialiser</h3>
+      <button class="btn" id="restoreOrig" style="margin-bottom:10px">Restaurer les fiches d'origine modifiées/supprimées</button>
+      <button class="btn d" id="resetAll" style="margin-bottom:14px">Effacer toute la progression</button>
+    </div>
+    <div class="foot">Planificateur : algorithme SM-2 d'Anki (v3), réglages par défaut d'Anki.</div>
+  </main>
+</section>
+
+<div class="sheet" id="sess"><div class="in">
+  <h3 id="sessT">Séance</h3>
+  <p id="sessP"></p>
+  <div class="step"><div class="t"><b class="n">Nouvelles cartes</b><small id="sessNInfo"></small></div>
+    <button data-d="n" data-v="-5">−</button><output id="sessN" class="num">0</output><button data-d="n" data-v="5">+</button></div>
+  <div class="step"><div class="t"><b class="r">Révisions</b><small id="sessRInfo"></small></div>
+    <button data-d="r" data-v="-10">−</button><output id="sessR" class="num">0</output><button data-d="r" data-v="10">+</button></div>
+  <div class="step" style="border-bottom:1px solid var(--line)"><div class="t"><b class="l">En apprentissage</b><small>Toujours incluses quand elles sont dues</small></div><output id="sessL" class="num">0</output></div>
+  <button class="cta" id="sessGo" style="margin:16px 0 10px">Commencer</button>
+  <div class="row" style="margin:0"><button class="btn" id="sessBrowse">Voir les fiches</button><button class="btn" id="sessCancel">Fermer</button></div>
+  <div class="row" id="sessDeckTools" style="margin-top:10px"><button class="btn" id="sessRename">Renommer</button><button class="btn d" id="sessDelDeck">Supprimer le paquet</button></div>
+</div></div>
+
+<div class="sheet" id="conf"><div class="in">
+  <h3 id="confT"></h3><p id="confP"></p>
+  <label class="fld" id="confInW" hidden><input id="confIn"></label>
+  <div class="row"><button class="btn" id="confNo">Annuler</button><button class="btn p" id="confYes">OK</button></div>
+</div></div>
+
+<div class="toast" id="toast"></div>
+
+<script src="data.js"></script>
+<script>
+{
+/* ================= Constantes & état ================= */
+const DAY = 864e5, MIN = 6e4, KEY = 'secupub-v2', LEARN_AHEAD = 20 * MIN, ROLLOVER_H = 4;
+const $ = id => document.getElementById(id);
+const DEF = { newDay: 20, revDay: 200, learn: '1m 10m', relearn: '10m', grad: 1, easyIvl: 4, order: 'seq',
+  start: 250, bonus: 130, mod: 100, hardF: 120, maxIvl: 36500, newIvl: 0, minIvl: 1, leech: 8 };
+
+let S;
+function blank() { return { cards: {}, decks: [], custom: [], edits: {}, hidden: {}, conf: { ...DEF }, day: { d: 0, n: 0, r: 0 }, last: null }; }
+function load() {
+  try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) { S = null; }
+  if (!S) { S = blank(); migrate(); }
+  S = Object.assign(blank(), S); S.conf = Object.assign({ ...DEF }, S.conf);
+}
+function migrate() {
+  try {
+    const old = JSON.parse(localStorage.getItem('secupub-v1')); if (!old) return;
+    for (const id in old) { const o = old[id];
+      S.cards[id] = o.ivl > 0 ? { t: 'review', step: 0, ivl: o.ivl, ease: o.ease || 2.5, reps: o.reps || 1, lapses: o.lapses || 0, due: dayOf(o.due) }
+                              : { t: 'learn', step: 0, ivl: 0, ease: 2.5, reps: o.reps || 1, lapses: 0, due: Date.now() };
+    }
+    save();
+  } catch (e) {}
+}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast('Stockage impossible'); } };
+
+/* jour Anki : bascule à 4 h */
+function dayOf(ts) { const d = new Date(ts - ROLLOVER_H * 36e5); return Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / DAY); }
+const today = () => dayOf(Date.now());
+function endOfDay() { const d = new Date(Date.now() - ROLLOVER_H * 36e5); d.setHours(24 + ROLLOVER_H, 0, 0, 0); return d.getTime(); }
+function ensureDay() { const t = today(); if (S.day.d !== t) S.day = { d: t, n: 0, r: 0 }; }
+
+/* ================= Texte ================= */
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+function fmt(t) {
+  let out = '', ul = false;
+  for (const line of String(t || '').split('\n')) {
+    if (/^\s*[-•]\s+/.test(line)) { if (!ul) { out += '<ul>'; ul = true; } out += '<li>' + esc(line.replace(/^\s*[-•]\s+/, '')) + '</li>'; }
+    else { if (ul) { out += '</ul>'; ul = false; } out += esc(line) + '<br>'; }
+  }
+  if (ul) out += '</ul>';
+  return out.replace(/(<br>)+$/, '');
+}
+function toText(h) {
+  const s = String(h || '').replace(/<li>/g, '- ').replace(/<\/li>/g, '\n').replace(/<br\s*\/?>/g, '\n').replace(/<\/?ul>/g, '').replace(/<[^>]+>/g, '');
+  const ta = document.createElement('textarea'); ta.innerHTML = s; return ta.value.replace(/\n{3,}/g, '\n\n').trim();
+}
+
+/* ================= Paquets & cartes ================= */
+function decks() { return [...DECKS.map(d => ({ id: d.id, label: d.label, title: d.title, own: false })), ...S.decks.map(d => ({ id: d.id, label: 'Paquet perso', title: d.name, own: true }))]; }
+const deckById = id => decks().find(d => d.id === id);
+function cards() {
+  const out = [];
+  DECKS.forEach(d => d.cards.forEach((c, i) => {
+    if (S.hidden[c.id]) return;
+    const e = S.edits[c.id];
+    out.push(e ? { id: c.id, deck: e.deck || d.id, q: esc(e.q), r: fmt(e.r), e: fmt(e.e), ord: i, own: false, edited: true }
+               : { id: c.id, deck: d.id, q: c.q, r: c.r, e: c.e, ord: i, own: false });
+  }));
+  S.custom.forEach((c, i) => out.push({ id: c.id, deck: c.deck, q: esc(c.q), r: fmt(c.r), e: fmt(c.e), ord: 1000 + i, own: true }));
+  const valid = new Set(decks().map(d => d.id));
+  return out.filter(c => valid.has(c.deck));
+}
+const cardById = id => cards().find(c => c.id === id);
+const st = id => S.cards[id];
+const kind = id => { const s = st(id); return !s ? 'new' : s.t === 'review' ? 'review' : 'learn'; };
+
+/* ================= Planificateur SM-2 (Anki v3) ================= */
+function parseSteps(str) {
+  const out = [];
+  for (const tok of String(str).trim().split(/\s+/)) {
+    if (!tok) continue;
+    const m = tok.match(/^(\d+(?:[.,]\d+)?)([smhd]?)$/i); if (!m) return null;
+    const v = parseFloat(m[1].replace(',', '.')), u = (m[2] || 'm').toLowerCase();
+    const mins = u === 's' ? v / 60 : u === 'h' ? v * 60 : u === 'd' ? v * 1440 : v;
+    if (mins <= 0) return null; out.push(mins);
+  }
+  return out;
+}
+function cfg() {
+  const c = S.conf;
+  return { learn: parseSteps(c.learn) || [1, 10], relearn: parseSteps(c.relearn) ?? [10], grad: +c.grad, easyIvl: +c.easyIvl,
+    start: c.start / 100, bonus: c.bonus / 100, mod: c.mod / 100, hardF: c.hardF / 100, maxIvl: +c.maxIvl, newIvl: c.newIvl / 100, minIvl: +c.minIvl, leech: +c.leech };
+}
+/* aléa d'Anki : intervalles ≥ 2,5 j, ±(1 + 15 % de 2,5→7 + 10 % de 7→20 + 5 % au-delà) */
+function fuzz(ivl, minIvl) {
+  if (ivl < 2.5) return ivl;
+  let delta = 1 + 0.15 * (Math.min(ivl, 7) - 2.5);
+  if (ivl > 7) delta += 0.10 * (Math.min(ivl, 20) - 7);
+  if (ivl > 20) delta += 0.05 * (ivl - 20);
+  const lo = Math.max(minIvl, Math.round(ivl - delta)), hi = Math.round(ivl + delta);
+  return lo + Math.floor(Math.random() * (hi - lo + 1));
+}
+/* Renvoie le nouvel état. info = {min} (étape intrajournalière) ou {days} */
+function answer(s0, g, withFuzz) {
+  const c = cfg(), now = Date.now(), T = today(), maxI = Math.max(1, c.maxIvl);
+  const s = s0 ? { ...s0 } : { t: 'new', step: 0, ivl: 0, ease: c.start, reps: 0, lapses: 0 };
+  s.reps++;
+  const toReview = (ivl, f) => { ivl = Math.min(maxI, Math.max(1, Math.round(ivl))); if (f && withFuzz) ivl = Math.min(maxI, fuzz(ivl, 1)); s.t = 'review'; s.step = 0; s.dayDue = null; s.ivl = ivl; s.due = T + ivl; return { s, days: ivl }; };
+  const inSteps = mins => { const at = now + mins * MIN;
+    if (dayOf(at) > T) { const d = Math.max(1, Math.round(mins / 1440)); s.due = now + d * DAY; s.dayDue = T + d; return { s, days: d }; }
+    s.dayDue = null; s.due = at; return { s, min: mins }; };
+
+  if (s.t === 'new') { s.t = 'learn'; s.step = 0; }
+
+  if (s.t === 'learn' || s.t === 'relearn') {
+    const relearn = s.t === 'relearn', steps = relearn ? c.relearn : c.learn;
+    const gradIvl = relearn ? s.ivl : c.grad;
+    if (g === 4) return toReview(relearn ? s.ivl + 1 : Math.max(c.easyIvl, c.grad), !relearn);
+    if (!steps.length) return toReview(g === 1 && relearn ? s.ivl : gradIvl, false);
+    if (g === 1) { s.step = 0; return inSteps(steps[0]); }
+    if (g === 2) {
+      let m;
+      if (s.step === 0) m = steps.length > 1 ? (steps[0] + steps[1]) / 2 : Math.min(steps[0] * 1.5, steps[0] + 1440);
+      else m = steps[Math.min(s.step, steps.length - 1)];
+      return inSteps(m);
+    }
+    if (s.step + 1 >= steps.length) return toReview(gradIvl, false);
+    s.step++; return inSteps(steps[s.step]);
+  }
+
+  /* carte en révision */
+  const late = Math.max(0, T - s.due);
+  if (g === 1) {
+    s.lapses++; s.ease = Math.max(1.3, s.ease - 0.2);
+    s.ivl = Math.max(c.minIvl, Math.round(s.ivl * c.newIvl), 1);
+    if (c.leech && s.lapses >= c.leech && (s.lapses - c.leech) % Math.max(1, Math.ceil(c.leech / 2)) === 0) s.leech = true;
+    if (c.relearn.length) { s.t = 'relearn'; s.step = 0; return inSteps(c.relearn[0]); }
+    s.dayDue = null; s.due = T + s.ivl; return { s, days: s.ivl };
+  }
+  const cap = v => Math.min(maxI, Math.max(1, Math.round(v)));
+  let hard = cap(s.ivl * c.hardF * c.mod); if (c.hardF > 1) hard = Math.min(maxI, Math.max(hard, s.ivl + 1));
+  let good = Math.min(maxI, Math.max(cap((s.ivl + late / 2) * s.ease * c.mod), hard + 1));
+  let easy = Math.min(maxI, Math.max(cap((s.ivl + late) * s.ease * c.bonus * c.mod), good + 1));
+  let ivl = g === 2 ? hard : g === 3 ? good : easy;
+  if (g === 2) s.ease = Math.max(1.3, s.ease - 0.15);
+  if (g === 4) s.ease += 0.15;
+  if (withFuzz) ivl = Math.min(maxI, Math.max(g === 2 ? 1 : s.ivl + 1, fuzz(ivl, 1)));
+  s.ivl = ivl; s.due = T + ivl; return { s, days: ivl };
+}
+function label(info) {
+  if (info.min != null) { const m = info.min; return m < 1 ? '< 1 min' : m < 60 ? Math.round(m) + ' min' : (Math.round(m / 6) / 10).toString().replace('.', ',') + ' h'; }
+  const d = info.days; return d < 30 ? d + ' j' : d < 365 ? (Math.round(d / 3) / 10).toString().replace('.', ',') + ' mois' : (Math.round(d / 36.5) / 10).toString().replace('.', ',') + ' an' + (d >= 730 ? 's' : '');
+}
+/* une carte en (ré)apprentissage est-elle due aujourd'hui / maintenant ? */
+const learnDueToday = s => s.dayDue ? s.dayDue <= today() : s.due < endOfDay();
+const isReviewDue = s => s.t === 'review' && s.due <= today();
+const isInterdayLearnDue = s => (s.t === 'learn' || s.t === 'relearn') && s.dayDue && s.dayDue <= today();
+
+/* ================= Comptes ================= */
+function counts(deckIds) {
+  ensureDay();
+  const set = deckIds ? new Set(deckIds) : null, cs = cards().filter(c => !set || set.has(c.deck));
+  let n = 0, l = 0, r = 0;
+  for (const c of cs) { const s = st(c.id);
+    if (!s) n++;
+    else if (s.t === 'review') { if (isReviewDue(s)) r++; }
+    else if (isInterdayLearnDue(s)) r++;
+    else if (!s.dayDue && learnDueToday(s)) l++;
+  }
+  const revLeft = Math.max(0, S.conf.revDay - S.day.r);
+  const rr = Math.min(r, revLeft);
+  const newLeft = Math.max(0, Math.min(S.conf.newDay - S.day.n, revLeft - rr));
+  return { n: Math.min(n, newLeft), l, r: rr, nAll: n, rAll: r, total: cs.length, cs };
+}
+
+/* ================= Accueil ================= */
+function show(v) { document.querySelectorAll('.view').forEach(x => x.classList.toggle('on', x.id === v)); window.scrollTo(0, 0); }
+function cnt3(k) { const z = v => v ? '' : ' z'; return `<div class="cnt num"><span class="n${z(k.n)}">${k.n}</span><span class="l${z(k.l)}">${k.l}</span><span class="r${z(k.r)}">${k.r}</span></div>`; }
+function renderHome() {
+  const all = counts();
+  $('stN').textContent = all.n; $('stL').textContent = all.l; $('stR').textContent = all.r;
+  $('hSub').textContent = `Stratégie et politiques · ${all.total} fiches`;
+  $('decks').innerHTML = decks().map(d => {
+    const k = counts([d.id]), tot = k.total || 1;
+    const mat = k.cs.filter(c => st(c.id) && st(c.id).t === 'review' && st(c.id).ivl >= 21).length;
+    const seen = k.cs.filter(c => st(c.id)).length - mat;
+    return `<button class="deck" data-id="${esc(d.id)}"><div class="t"><div class="lab">${esc(d.label)}</div><div class="ttl">${esc(d.title)}</div>
+      <div class="bar"><i class="m" style="width:${mat / tot * 100}%"></i><i class="y" style="width:${seen / tot * 100}%"></i></div></div>${cnt3(k)}</button>`;
+  }).join('');
+  const any = all.n + all.l + all.r;
+  $('studyAll').textContent = any ? `Étudier tout · ${any}` : 'Rien de prévu · étudier quand même';
+  $('foot').textContent = `Aujourd'hui : ${S.day.n} nouvelles vues / ${S.conf.newDay} · ${S.day.r} révisions / ${S.conf.revDay}`;
+}
+
+/* ================= Feuille de session ================= */
+let sessDecks = null, sessN = 0, sessR = 0, sessMaxN = 0, sessMaxR = 0;
+function openSess(deckIds, title, own) {
+  sessDecks = deckIds; const k = counts(deckIds);
+  sessMaxN = k.nAll; sessMaxR = k.rAll; sessN = k.n; sessR = k.r;
+  $('sessT').textContent = title;
+  $('sessP').textContent = `${k.total} fiches · limites du jour : ${S.conf.newDay} nouvelles, ${S.conf.revDay} révisions (réglables).`;
+  $('sessNInfo').textContent = `${k.nAll} jamais vues`;
+  $('sessRInfo').textContent = `${k.rAll} dues aujourd'hui`;
+  $('sessL').textContent = k.l;
+  $('sessDeckTools').hidden = !own;
+  updSess(); $('sess').classList.add('on');
+}
+function updSess() { $('sessN').textContent = sessN; $('sessR').textContent = sessR;
+  const l = +$('sessL').textContent; $('sessGo').disabled = !(sessN + sessR + l); $('sessGo').textContent = (sessN + sessR + l) ? `Commencer · ${sessN + sessR + l}` : 'Rien à étudier'; }
+$('sess').addEventListener('click', e => {
+  if (e.target === $('sess')) return $('sess').classList.remove('on');
+  const b = e.target.closest('[data-d]'); if (!b) return;
+  if (b.dataset.d === 'n') sessN = Math.max(0, Math.min(sessMaxN, sessN + +b.dataset.v));
+  else sessR = Math.max(0, Math.min(sessMaxR, sessR + +b.dataset.v));
+  updSess();
+});
+$('sessCancel').onclick = () => $('sess').classList.remove('on');
+$('sessGo').onclick = () => { $('sess').classList.remove('on'); startSession(sessDecks, sessN, sessR); };
+$('sessBrowse').onclick = () => { $('sess').classList.remove('on'); openBrowse(sessDecks && sessDecks.length === 1 ? sessDecks[0] : ''); };
+$('sessRename').onclick = () => { const id = sessDecks[0], d = S.decks.find(x => x.id === id);
+  ask('Renommer le paquet', '', 'Renommer', v => { if (v.trim()) { d.name = v.trim(); save(); $('sess').classList.remove('on'); renderHome(); } }, d.name); };
+$('sessDelDeck').onclick = () => { const id = sessDecks[0], d = S.decks.find(x => x.id === id), n = S.custom.filter(c => c.deck === id).length;
+  confirmBox('Supprimer le paquet ?', `« ${d.name} » et ses ${n} carte(s) seront supprimés définitivement.`, 'Supprimer', () => {
+    S.custom.filter(c => c.deck === id).forEach(c => delete S.cards[c.id]);
+    S.custom = S.custom.filter(c => c.deck !== id); S.decks = S.decks.filter(x => x.id !== id);
+    for (const k in S.edits) if (S.edits[k].deck === id) S.edits[k].deck = null;
+    save(); $('sess').classList.remove('on'); renderHome(); }); };
+
+/* ================= Session (file d'attente façon Anki) ================= */
+let Q = null, cur = null, revealed = false, undo = null, studied = 0;
+function startSession(deckIds, nNew, nRev) {
+  ensureDay();
+  const set = new Set(deckIds), cs = cards().filter(c => set.has(c.deck));
+  const learn = [], rev = [], fresh = [];
+  for (const c of cs) { const s = st(c.id);
+    if (!s) fresh.push(c);
+    else if (s.t === 'review') { if (isReviewDue(s)) rev.push(c); }
+    else if (isInterdayLearnDue(s)) rev.push(c);
+    else if (!s.dayDue && learnDueToday(s)) learn.push(c.id);
+  }
+  rev.sort((a, b) => (st(a.id).dayDue || st(a.id).due) - (st(b.id).dayDue || st(b.id).due) || Math.random() - .5);
+  fresh.sort((a, b) => a.ord - b.ord); if (S.conf.order === 'rand') shuffle(fresh);
+  Q = { decks: deckIds, learn, rev: rev.slice(0, nRev).map(c => c.id), nw: fresh.slice(0, nNew).map(c => c.id), sinceNew: 0 };
+  undo = null; studied = 0; show('study'); next();
+}
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function pick() {
+  const now = Date.now(), byDue = (a, b) => st(a).due - st(b).due;
+  const dueL = Q.learn.filter(id => st(id).due <= now).sort(byDue); if (dueL.length) return dueL[0];
+  if (Q.rev.length || Q.nw.length) {
+    if (!Q.rev.length) return Q.nw[0]; if (!Q.nw.length) return Q.rev[0];
+    const every = Math.max(1, Math.floor(Q.rev.length / Q.nw.length));
+    return Q.sinceNew >= every ? Q.nw[0] : Q.rev[0];
+  }
+  const ahead = Q.learn.filter(id => st(id).due <= now + LEARN_AHEAD).sort(byDue); return ahead[0] || null;
+}
+function renderQC() {
+  const id = cur, k = id ? (Q.nw.includes(id) ? 'n' : Q.learn.includes(id) ? 'l' : 'r') : '';
+  const nL = Q.learn.filter(x => !st(x) || st(x).due < endOfDay()).length;
+  const w = (cls, v) => `<span class="${cls}">${k === cls ? `<u>${v}</u>` : v}</span>`;
+  $('qc').innerHTML = w('n', Q.nw.length) + w('l', nL) + w('r', Q.rev.length);
+  $('sUndo').disabled = !undo;
+}
+let waitTimer = null;
+function next() {
+  clearTimeout(waitTimer);
+  cur = pick();
+  if (!cur) {
+    const later = Q.learn.filter(id => st(id).due < endOfDay()).sort((a, b) => st(a).due - st(b).due);
+    if (later.length) {
+      const mins = Math.max(1, Math.ceil((st(later[0]).due - LEARN_AHEAD - Date.now()) / MIN));
+      renderQC();
+      $('stage').innerHTML = `<div class="done" style="min-height:56vh"><div class="big" style="color:var(--cl)">⏱</div><h2>Pause</h2>
+        <p>${later.length} carte(s) en apprentissage reviendront dans ${mins} min. Tu peux quitter et revenir plus tard.</p></div>`;
+      $('dock').innerHTML = `<button class="reveal" id="nowBtn">Les revoir maintenant</button>`;
+      $('nowBtn').onclick = () => { cur = later[0]; showCard(); };
+      waitTimer = setTimeout(next, Math.min(mins * MIN, 30 * MIN));
+      return;
+    }
+    return finish();
+  }
+  showCard();
+}
+function showCard() {
+  const c = cardById(cur); revealed = false;
+  if (!c) { Q.learn = Q.learn.filter(x => x !== cur); Q.rev = Q.rev.filter(x => x !== cur); Q.nw = Q.nw.filter(x => x !== cur); return next(); }
+  renderQC();
+  const d = deckById(c.deck), s = st(c.id);
+  const tag = !s ? ' · nouvelle' : s.t === 'learn' ? ' · apprentissage' : s.t === 'relearn' ? ' · réapprentissage' : '';
+  $('stage').innerHTML = `<div class="card" id="cardEl"><div class="lab">${esc(d ? d.label : '')}${tag}${s && s.leech ? ' · sangsue' : ''}</div>
+    <div class="q">${c.q}</div><div id="ansEl"></div><div class="hint" id="hint">Touche la carte pour voir la réponse</div></div>`;
+  $('dock').innerHTML = `<button class="reveal" id="revealBtn">Afficher la réponse</button>`;
+  $('revealBtn').onclick = reveal; $('cardEl').onclick = () => { if (!revealed) reveal(); };
+  $('stage').scrollTop = 0;
+}
+function reveal() {
+  const c = cardById(cur); if (!c) return; revealed = true;
+  $('hint')?.remove();
+  $('ansEl').innerHTML = `<div class="ans"><div class="box r"><div class="h">Notion</div>${c.r}</div>${c.e ? `<div class="box e"><div class="h">Exemples & chiffres</div>${c.e}</div>` : ''}</div>`;
+  const names = ['Encore', 'Difficile', 'Bien', 'Facile'], cls = ['a', 'h', 'o', 'f'];
+  $('dock').innerHTML = `<div class="grades">${names.map((n, i) => `<button class="g ${cls[i]}" data-g="${i + 1}">${n}<small>${label(answer(st(cur), i + 1, false))}</small></button>`).join('')}</div>`;
+  $('dock').querySelectorAll('.g').forEach(b => b.onclick = () => grade(+b.dataset.g));
+}
+function grade(g) {
+  const id = cur, prev = st(id) ? { ...st(id) } : undefined, wasNew = !prev;
+  const wasRev = prev && (prev.t === 'review' || isInterdayLearnDue(prev));
+  undo = { id, prev, day: { ...S.day }, Q: JSON.parse(JSON.stringify(Q)), studied };
+  const { s } = answer(prev, g, true);
+  S.cards[id] = s;
+  if (wasNew) S.day.n++; else if (wasRev) S.day.r++;
+  if (s.leech && !(prev && prev.leech)) toast('Carte marquée « sangsue » (oubliée souvent)');
+  const fromNew = Q.nw.includes(id);
+  Q.nw = Q.nw.filter(x => x !== id); Q.rev = Q.rev.filter(x => x !== id); Q.learn = Q.learn.filter(x => x !== id);
+  Q.sinceNew = fromNew ? 0 : Q.sinceNew + 1;
+  if ((s.t === 'learn' || s.t === 'relearn') && !s.dayDue) Q.learn.push(id);
+  studied++; save(); next();
+}
+function doUndo() {
+  if (!undo) return; clearTimeout(waitTimer);
+  if (undo.prev) S.cards[undo.id] = undo.prev; else delete S.cards[undo.id];
+  S.day = undo.day; Q = undo.Q; studied = undo.studied; cur = undo.id; undo = null; save();
+  if (!$('study').classList.contains('on')) show('study');
+  showCard(); toast('Réponse annulée');
+}
+function finish() {
+  $('doneH').textContent = studied ? 'Séance terminée' : 'Rien à étudier';
+  const k = counts(Q.decks);
+  $('doneTxt').textContent = (studied ? `${studied} réponse(s) enregistrée(s). ` : '') + (k.nAll ? `Il reste ${k.nAll} carte(s) jamais vue(s) dans ce choix.` : 'Toutes les cartes de ce choix ont été vues.');
+  show('done');
+}
+
+/* ================= Parcourir ================= */
+function stateTxt(id) {
+  const s = st(id); if (!s) return 'Nouvelle';
+  if (s.t !== 'review') return (s.t === 'relearn' ? 'Réapprentissage' : 'Apprentissage') + (s.dayDue ? ` · revient dans ${s.dayDue - today()} j` : '');
+  const d = s.due - today();
+  return `Apprise · intervalle ${label({ days: s.ivl })} · ${d <= 0 ? 'à réviser' : `revient dans ${label({ days: d })}`} · facilité ${Math.round(s.ease * 100)} %${s.leech ? ' · sangsue' : ''}`;
+}
+function openBrowse(deckId) {
+  $('bDeck').innerHTML = `<option value="">Tous les paquets</option>` + decks().map(d => `<option value="${esc(d.id)}">${esc(d.own ? d.title : d.label + ' – ' + d.title)}</option>`).join('');
+  $('bDeck').value = deckId || ''; $('bQ').value = ''; $('bState').value = ''; renderList(); show('browse');
+}
+function renderList() {
+  const dk = $('bDeck').value, q = $('bQ').value.trim().toLowerCase(), fs = $('bState').value;
+  const strip = s => s.replace(/<[^>]+>/g, ' ').toLowerCase();
+  const items = cards().filter(c => (!dk || c.deck === dk) && (!q || strip(c.q + ' ' + c.r + ' ' + c.e).includes(q))
+    && (!fs || (fs === 'leech' ? st(c.id)?.leech : kind(c.id) === fs)));
+  $('bCount').textContent = `${items.length} fiche(s)`;
+  $('list').innerHTML = items.length ? items.map(c => `<details class="item"><summary>${c.q}<span class="meta">${esc(deckById(c.deck)?.label || '')} · ${esc(stateTxt(c.id))}${c.own ? ' · perso' : c.edited ? ' · modifiée' : ''}</span></summary>
+    <div class="body"><div class="box r"><div class="h">Notion</div>${c.r}</div>${c.e ? `<div class="box e"><div class="h">Exemples & chiffres</div>${c.e}</div>` : ''}
+    <button class="lnk" data-edit="${esc(c.id)}">Modifier cette fiche</button></div></details>`).join('')
+    : `<p class="foot">Aucune fiche ne correspond.</p>`;
+}
+$('bDeck').onchange = renderList; $('bState').onchange = renderList; $('bQ').oninput = renderList;
+$('list').addEventListener('click', e => { const b = e.target.closest('[data-edit]'); if (b) openEdit(b.dataset.edit, 'browse'); });
+
+/* ================= Éditeur ================= */
+let editId = null, editFrom = 'home';
+function fillDeckSelect(sel) {
+  $('eDeck').innerHTML = decks().map(d => `<option value="${esc(d.id)}">${esc(d.own ? d.title : d.label + ' – ' + d.title)}</option>`).join('') + `<option value="__new">＋ Nouveau paquet…</option>`;
+  $('eDeck').value = sel; $('eNewDeckW').hidden = sel !== '__new';
+}
+function openEdit(id, from) {
+  editId = id; editFrom = from;
+  if (id) {
+    const own = S.custom.find(c => c.id === id), ed = S.edits[id];
+    const base = DECKS.flatMap(d => d.cards.map(c => ({ ...c, deck: d.id }))).find(c => c.id === id);
+    const src = own || ed || { q: toText(base.q), r: toText(base.r), e: toText(base.e), deck: base.deck };
+    fillDeckSelect(own ? own.deck : (ed && ed.deck) || base.deck);
+    $('eQ').value = src.q; $('eR').value = src.r; $('eE').value = src.e || '';
+    $('eTitle').textContent = 'Modifier la fiche'; $('eMore').hidden = false;
+    $('eDel').textContent = own ? 'Supprimer' : 'Masquer la fiche';
+    $('eInfo').textContent = stateTxt(id);
+  } else {
+    fillDeckSelect(S.lastDeck && deckById(S.lastDeck) ? S.lastDeck : (S.decks[0]?.id || '__new'));
+    $('eQ').value = ''; $('eR').value = ''; $('eE').value = '';
+    $('eTitle').textContent = 'Nouvelle carte'; $('eMore').hidden = true; $('eInfo').textContent = '';
+  }
+  $('eNewDeck').value = ''; show('edit');
+}
+$('eDeck').onchange = () => { $('eNewDeckW').hidden = $('eDeck').value !== '__new'; if ($('eDeck').value === '__new') $('eNewDeck').focus(); };
+function leaveEdit() {
+  if (editFrom === 'study') { show('study'); if (cur) { showCard(); if (revealed) reveal(); } }
+  else if (editFrom === 'browse') { renderList(); show('browse'); }
+  else { renderHome(); show('home'); }
+}
+$('eBack').onclick = leaveEdit;
+$('eSave').onclick = () => {
+  const q = $('eQ').value.trim(), r = $('eR').value.trim(), e = $('eE').value.trim();
+  if (!q || !r) return toast('Il faut au moins une question et une réponse');
+  let deck = $('eDeck').value;
+  if (deck === '__new') { const name = $('eNewDeck').value.trim(); if (!name) return toast('Donne un nom au nouveau paquet');
+    deck = 'd' + Date.now().toString(36); S.decks.push({ id: deck, name }); }
+  S.lastDeck = deck;
+  if (!editId) { S.custom.push({ id: 'u' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), deck, q, r, e }); save();
+    toast('Carte ajoutée'); $('eQ').value = ''; $('eR').value = ''; $('eE').value = ''; fillDeckSelect(deck); $('eQ').focus(); return; }
+  const own = S.custom.find(c => c.id === editId);
+  if (own) Object.assign(own, { deck, q, r, e }); else S.edits[editId] = { deck, q, r, e };
+  save(); toast('Fiche enregistrée'); leaveEdit();
+};
+$('eResetCard').onclick = () => confirmBox('Remettre à « nouvelle » ?', 'Son historique de révision sera effacé.', 'Remettre', () => { delete S.cards[editId]; save(); $('eInfo').textContent = stateTxt(editId); toast('Carte remise à zéro'); });
+$('eDel').onclick = () => {
+  const own = S.custom.find(c => c.id === editId);
+  confirmBox(own ? 'Supprimer la carte ?' : 'Masquer cette fiche ?', own ? 'Elle sera supprimée définitivement.' : 'Elle n’apparaîtra plus. Tu pourras la restaurer dans Réglages.', own ? 'Supprimer' : 'Masquer', () => {
+    if (own) S.custom = S.custom.filter(c => c.id !== editId); else S.hidden[editId] = true;
+    delete S.cards[editId]; save();
+    if (editFrom === 'study') { Q.learn = Q.learn.filter(x => x !== editId); Q.rev = Q.rev.filter(x => x !== editId); Q.nw = Q.nw.filter(x => x !== editId); show('study'); next(); }
+    else leaveEdit();
+  });
+};
+
+/* ================= Réglages ================= */
+const FIELDS = [
+  ['Limites quotidiennes', [['newDay', 'Nouvelles cartes / jour', 'int', 'Anki : 20'], ['revDay', 'Révisions max / jour', 'int', 'Anki : 200. Limite aussi les nouvelles s’il y a du retard.']]],
+  ['Nouvelles cartes', [['learn', 'Étapes d’apprentissage', 'steps', 'Anki : « 1m 10m ». Unités : s, m, h, d.'], ['grad', 'Intervalle de passage (jours)', 'int', 'Anki : 1'],
+    ['easyIvl', 'Intervalle « Facile » (jours)', 'int', 'Anki : 4'], ['order', 'Ordre des nouvelles', 'sel', '', [['seq', 'Dans l’ordre du cours'], ['rand', 'Aléatoire']]]]],
+  ['Oublis', [['relearn', 'Étapes de réapprentissage', 'steps0', 'Anki : « 10m ». Vide = pas de réapprentissage.'], ['newIvl', 'Nouvel intervalle (%)', 'int', 'Anki : 0'],
+    ['minIvl', 'Intervalle minimum (jours)', 'int', 'Anki : 1'], ['leech', 'Seuil « sangsue » (oublis)', 'int', 'Anki : 8']]],
+  ['Avancé', [['start', 'Facilité de départ (%)', 'int', 'Anki : 250'], ['bonus', 'Bonus « Facile » (%)', 'int', 'Anki : 130'], ['mod', 'Modificateur d’intervalle (%)', 'int', 'Anki : 100'],
+    ['hardF', 'Intervalle « Difficile » (%)', 'int', 'Anki : 120'], ['maxIvl', 'Intervalle maximum (jours)', 'int', 'Anki : 36500']]],
+];
+function renderSettings() {
+  $('setForm').innerHTML = FIELDS.map(([t, fs]) => `<div class="group"><h3>${t}</h3>${fs.map(([k, l, ty, h, opts]) =>
+    `<label class="fld"><span>${l}</span>${ty === 'sel' ? `<select data-k="${k}">${opts.map(([v, n]) => `<option value="${v}">${n}</option>`).join('')}</select>`
+      : `<input data-k="${k}" data-ty="${ty}" ${ty === 'int' ? 'inputmode="numeric"' : 'autocapitalize="off" autocorrect="off"'}>`}<small>${h}</small></label>`).join('')}</div>`).join('')
+    + `<button class="btn" id="defBtn" style="margin-bottom:16px">Revenir aux réglages par défaut d’Anki</button>`;
+  $('setForm').querySelectorAll('[data-k]').forEach(el => { el.value = S.conf[el.dataset.k]; });
+  $('defBtn').onclick = () => { S.conf = { ...DEF }; save(); renderSettings(); toast('Réglages Anki rétablis'); };
+}
+$('setForm').addEventListener('change', e => {
+  const el = e.target, k = el.dataset.k, ty = el.dataset.ty; if (!k) return;
+  let v = el.value.trim();
+  if (ty === 'int') { v = parseInt(v, 10); if (!(v >= 0)) { el.value = S.conf[k]; return toast('Valeur invalide'); }
+    if (k === 'start' || k === 'mod' || k === 'bonus') v = Math.max(k === 'start' ? 130 : 1, v); if (k === 'maxIvl' || k === 'minIvl') v = Math.max(1, v); }
+  if (ty === 'steps' || ty === 'steps0') { const p = parseSteps(v); if (!p || (ty === 'steps' && !p.length)) { el.value = S.conf[k]; return toast('Format : 1m 10m 1h 1d'); } }
+  S.conf[k] = v; save(); toast('Enregistré');
+});
+const backupText = () => JSON.stringify({ app: 'secupub', v: 2, at: new Date().toISOString(), data: S });
+$('expCopy').onclick = async () => { try { await navigator.clipboard.writeText(backupText()); toast('Sauvegarde copiée'); } catch (e) { $('impTxt').value = backupText(); $('impTxt').select(); toast('Copie impossible : texte affiché ci-dessous'); } };
+$('expShare').onclick = async () => {
+  const name = `secupub-sauvegarde-${new Date().toISOString().slice(0, 10)}.json`;
+  try { const f = new File([backupText()], name, { type: 'application/json' });
+    if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f], title: 'Sauvegarde Sécu pub' }); return; }
+  } catch (e) { if (e.name === 'AbortError') return; }
+  $('expCopy').onclick();
+};
+$('impFile').onchange = async () => { const f = $('impFile').files[0]; if (f) $('impTxt').value = await f.text(); };
+$('impBtn').onclick = () => {
+  let o; try { o = JSON.parse($('impTxt').value); } catch (e) { return toast('Sauvegarde illisible'); }
+  const data = o && o.app === 'secupub' ? o.data : null; if (!data || !data.cards) return toast('Ce n’est pas une sauvegarde de l’appli');
+  confirmBox('Restaurer cette sauvegarde ?', 'Elle remplacera la progression et les cartes actuelles.', 'Restaurer', () => { S = Object.assign(blank(), data); S.conf = Object.assign({ ...DEF }, S.conf); save(); $('impTxt').value = ''; toast('Sauvegarde restaurée'); renderHome(); show('home'); });
+};
+$('restoreOrig').onclick = () => confirmBox('Restaurer les fiches d’origine ?', 'Les modifications des fiches du cours et les fiches masquées seront annulées. Tes cartes perso restent.', 'Restaurer', () => { S.edits = {}; S.hidden = {}; save(); toast('Fiches d’origine restaurées'); });
+$('resetAll').onclick = () => confirmBox('Effacer toute la progression ?', 'Toutes les cartes redeviennent nouvelles. Tes cartes perso et réglages sont conservés. Irréversible.', 'Effacer', () => { S.cards = {}; S.day = { d: today(), n: 0, r: 0 }; save(); toast('Progression effacée'); });
+
+/* ================= Dialogues ================= */
+let confCb = null;
+function confirmBox(t, p, ok, cb) { $('confT').textContent = t; $('confP').textContent = p; $('confYes').textContent = ok; $('confInW').hidden = true; confCb = () => cb(); $('conf').classList.add('on'); }
+function ask(t, p, ok, cb, val) { $('confT').textContent = t; $('confP').textContent = p; $('confYes').textContent = ok; $('confInW').hidden = false; $('confIn').value = val || ''; confCb = () => cb($('confIn').value); $('conf').classList.add('on'); setTimeout(() => $('confIn').focus(), 50); }
+$('confNo').onclick = () => $('conf').classList.remove('on');
+$('confYes').onclick = () => { $('conf').classList.remove('on'); confCb && confCb(); };
+let tt; function toast(m) { $('toast').textContent = m; $('toast').classList.add('on'); clearTimeout(tt); tt = setTimeout(() => $('toast').classList.remove('on'), 2000); }
+
+/* ================= Navigation ================= */
+function goHome() { clearTimeout(waitTimer); renderHome(); show('home'); }
+document.querySelectorAll('[data-home]').forEach(b => b.onclick = goHome);
+$('decks').onclick = e => { const b = e.target.closest('.deck'); if (!b) return; const d = deckById(b.dataset.id); openSess([d.id], d.own ? d.title : `${d.label} – ${d.title}`, d.own); };
+$('studyAll').onclick = () => openSess(decks().map(d => d.id), 'Tous les paquets', false);
+$('browseAll').onclick = () => openBrowse('');
+$('newDeck').onclick = () => ask('Nouveau paquet', 'Tu pourras y ajouter tes propres cartes.', 'Créer', v => { v = v.trim(); if (!v) return; const id = 'd' + Date.now().toString(36); S.decks.push({ id, name: v }); S.lastDeck = id; save(); renderHome(); toast('Paquet créé'); });
+$('hAdd').onclick = () => openEdit(null, 'home');
+$('bAdd').onclick = () => { const dk = $('bDeck').value; if (dk) S.lastDeck = dk; openEdit(null, 'browse'); };
+$('hSet').onclick = () => { renderSettings(); show('settings'); };
+$('sQuit').onclick = goHome; $('backHome').onclick = goHome;
+$('sUndo').onclick = doUndo;
+$('sEdit').onclick = () => { if (cur && cardById(cur)) openEdit(cur, 'study'); };
+document.addEventListener('keydown', e => {
+  if (!$('study').classList.contains('on') || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+  if (!revealed && cur && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); reveal(); }
+  else if (revealed && '1234'.includes(e.key)) grade(+e.key);
+  else if (e.key === 'z' || e.key === 'Z') doUndo();
+});
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { if ($('home').classList.contains('on')) renderHome(); } });
+
+load(); ensureDay(); save(); renderHome();
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>
